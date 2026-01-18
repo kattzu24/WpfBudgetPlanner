@@ -1,0 +1,110 @@
+﻿<UserControl x:Class="WpfBudgetPlanner.Views.MonthlySalaryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:WpfBudgetPlanner.ViewModels">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="50"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titel -->
+        <TextBlock Grid.ColumnSpan="3"
+                   Text="Månadslöner"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- Vänster sida: lista och knappar -->
+        <StackPanel Grid.Column="0" Grid.Row="1">
+
+            <!-- Lista över sparade löner -->
+            <DataGrid ItemsSource="{Binding Salaries}"
+                      SelectedItem="{Binding SelectedSalary}"
+                      AutoGenerateColumns="False"
+                      Height="400"
+                      Margin="0,0,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Årslön" Binding="{Binding AnnualIncomeText}" Width="100"/>
+                    <DataGridTextColumn Header="Brutto" Binding="{Binding AmountText}" Width="100"/>
+                    <DataGridTextColumn Header="Skatt" Binding="{Binding TaxAmountText}" Width="100"/>
+                    <DataGridTextColumn Header="Netto" Binding="{Binding NetSalaryText}" Width="100"/>
+                   
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Knappar -->
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="➕ Lägg till ny lön"
+                        Width="150"
+                        Command="{Binding ShowAddCommand}"
+                        Margin="0,0,10,0"/>
+                <Button Content="🗑 Ta bort vald"
+                        Width="120"
+                        Command="{Binding DeleteCommand}"
+                        IsEnabled="{Binding SelectedSalary}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Höger sida: formulär + live preview -->
+        <StackPanel Grid.Column="2" Grid.Row="1"
+                    Visibility="{Binding FormVisibility}">
+
+            <TextBlock Text="Ny lön" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <!-- Årslön -->
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Årslön:"/>
+                <TextBox Text="{Binding NewSalary.AnnualIncomeText, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
+            </StackPanel>
+
+            <!-- Månad -->
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Månadsinkomst:"/>
+                <TextBox Text="{Binding NewSalary.AmountText, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
+            </StackPanel>
+
+            <!-- Års -->
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Årsarbetstid:"/>
+                <TextBox Text="{Binding NewSalary.AnnualWorkingTime}" Width="200"/>
+            </StackPanel>
+
+            <!-- Knappar -->
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
+                <Button Content="💾 Spara" Width="100" Command="{Binding SaveNewSalaryCommand}" Margin="0,0,10,0"/>
+                <Button Content="✖ Avbryt" Width="100" Command="{Binding CancelAddCommand}"/>
+            </StackPanel>
+
+            <!--<Live preview-->
+            <TextBlock Text="Förhandsgranskning" FontSize="16" FontWeight="Bold" Margin="0,20,0,5"/>
+
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Årslön:"/>
+                <TextBox Text="{Binding NewSalary.AnnualIncomeText, Mode=OneWay}" IsReadOnly="True" Width="200"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Brutto:"/>
+                <TextBox Text="{Binding NewSalary.AmountText, Mode=OneWay}" IsReadOnly="True" Width="200"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Skatt:"/>
+                <TextBox Text="{Binding NewSalary.TaxAmountText, Mode=OneWay}" IsReadOnly="True" Width="200"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,5">
+                <TextBlock Text="Netto:"/>
+                <TextBox Text="{Binding NewSalary.NetSalaryText, Mode=OneWay}" IsReadOnly="True" Width="200"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

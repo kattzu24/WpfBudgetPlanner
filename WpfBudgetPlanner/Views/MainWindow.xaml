@@ -1,0 +1,79 @@
+﻿<Window x:Class="WpfBudgetPlanner.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:uc="clr-namespace:WpfBudgetPlanner.Views"
+        Title="Budget Planner" Height="768" Width="1024"
+        Background="#F7F7F7"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Manual">
+
+    <Window.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="border"
+                                Background="Transparent"
+                                CornerRadius="4"
+                                Padding="10">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3F3F46"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#007ACC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+     
+        <Border DockPanel.Dock="Left" Width="220" Background="#2D2D30">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Text="Budget Planner"
+                           Foreground="White"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="20,0,0,20"/>
+                <StackPanel>
+                    <RadioButton Content="Månadslön" Tag="MonthlySalary"
+                                 Checked="NavigationTab_Checked"
+                                 Style="{StaticResource NavButtonStyle}"
+                                 IsChecked="True"/>
+                    <RadioButton Content="Transaktioner" Tag="Transactions"
+                                 Checked="NavigationTab_Checked"
+                                 Style="{StaticResource NavButtonStyle}"/>
+                    <RadioButton Content="Frånvaro" Tag="Absence"
+                                 Checked="NavigationTab_Checked"
+                                 Style="{StaticResource NavButtonStyle}"/>
+                    <RadioButton Content="Kategori" Tag="Category"
+                                 Checked="NavigationTab_Checked"
+                                 Style="{StaticResource NavButtonStyle}"/>
+                    <RadioButton Content="Prognos" Tag="Prognosis"
+                                 Checked="NavigationTab_Checked"
+                                 Style="{StaticResource NavButtonStyle}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+       
+        <Grid Margin="20">
+            <uc:MonthlySalaryView x:Name="MonthlySalaryControl" Visibility="Visible"/>
+            <uc:TransactionView x:Name="TransactionControl" Visibility="Collapsed"/>
+            <uc:AbsenceView x:Name="AbsenceControl" Visibility="Collapsed"/>
+            <uc:CategoryView x:Name="CategoryControl" Visibility="Collapsed"/>
+            <uc:PrognosisView x:Name="PrognosisControl" Visibility="Collapsed"/>
+        </Grid>
+    </DockPanel>
+</Window>
